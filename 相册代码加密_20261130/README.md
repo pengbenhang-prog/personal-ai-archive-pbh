@@ -8,6 +8,7 @@
 |---|---|
 | `iphone_album_code_lite.vlt.b64.part1` ~ `part6` | 密文的 Base64 文本装甲，按顺序拼接后还原 `.vlt` |
 | `vault_v2.py` | PBAVault v2 解密工具，与本地加密工具同版 |
+| `verify_parts.py` | 一键拼接 6 段、还原 `.vlt` 并校验 SHA-256 |
 | `README.md` | 本说明 |
 
 ## 容器参数
@@ -49,6 +50,8 @@ Get-FileHash .\iphone_album_code_lite.vlt -Algorithm SHA256
 ```
 
 哈希应为 `01AD3DA1FBB6CCEFC75BB0FAE4594E23D25B8FE0DDB1811FCC0259D902B3E61E`。
+
+也可以直接运行 `python verify_parts.py`，它会自动完成第 1、2 步并核对哈希。
 
 ### 3. 用主密钥解密
 
