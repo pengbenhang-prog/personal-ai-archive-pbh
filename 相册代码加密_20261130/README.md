@@ -6,7 +6,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `iphone_album_code_lite.vlt.b64.part1` ~ `part4` | 密文的 Base64 文本装甲，按顺序拼接后还原 `.vlt` |
+| `iphone_album_code_lite.vlt.b64.part1` ~ `part6` | 密文的 Base64 文本装甲，按顺序拼接后还原 `.vlt` |
 | `vault_v2.py` | PBAVault v2 解密工具，与本地加密工具同版 |
 | `README.md` | 本说明 |
 
@@ -30,7 +30,9 @@
 pip install cryptography
 ```
 
-### 1. 把 4 段文本装甲拼回 `.b64`
+6 段合计 88,032 个 Base64 字符（`part1`~`part4` 各 11,004 字符，`part5`~`part6` 各 22,008 字符），拼接时不要插空行。
+
+### 1. 把 6 段文本装甲拼回 `.b64`
 
 ```powershell
 Get-ChildItem .\iphone_album_code_lite.vlt.b64.part* |
